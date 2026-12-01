@@ -1,0 +1,53 @@
+# ─────────────────────────────────────────────────────────────
+#  Flight price tracker — settings
+#  Edit this file (on GitHub you can click the pencil icon) and
+#  the next scheduled run picks up the changes.
+# ─────────────────────────────────────────────────────────────
+
+currency  = "CAD"
+timezone  = "America/Vancouver"
+adults    = 1
+seat      = "economy"        # economy | premium-economy | business | first
+
+# Local times (24h, Vancouver time) the two daily checks run.
+# The GitHub schedule in .github/workflows/track.yml is set up for 7 and 18;
+# if you change these, change the cron lines there too.
+morning_hour = 7
+evening_hour = 18
+
+# Which runs send the summary email: "every" (both runs) or "evening" (once a day).
+summary_runs = "every"
+
+# A price-drop alert fires when an itinerary is cheaper than the lowest price
+# ever logged for it, by at least this much (in your currency).
+min_drop = 10
+
+# Pause between Google requests, in seconds (keeps things polite and unblocked).
+request_delay = 3
+
+
+# ── Route 1: Vancouver → Cancún, Thursday out, back Sunday or Monday ──
+[[routes]]
+id            = "yvr-cun"
+name          = "Vancouver → Cancún (Thu → Sun/Mon)"
+origin        = "YVR"
+destinations  = ["CUN"]
+trip          = "round-trip"
+depart_weekday  = "thu"
+return_weekdays = ["sun", "mon"]
+window_days   = 7        # look at departures 1–7 days from the day of the check
+# Optional: pin a specific Thursday instead of "the next one within a week".
+# target_depart_date = "2027-02-11"
+# Optional: always alert when the round trip is at or below this price.
+# target_price = 600
+
+
+# ── Route 2: Vancouver → Chicago, one-way, every day of the next week ──
+[[routes]]
+id            = "yvr-chi"
+name          = "Vancouver → Chicago (one-way)"
+origin        = "YVR"
+destinations  = ["ORD", "MDW"]   # O'Hare and Midway
+trip          = "one-way"
+window_days   = 7
+# target_price = 250
